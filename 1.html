@@ -1,0 +1,1564 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PhoneHub & TechStore 500+ — Smartfonlar va Noutbuklar</title>
+  <style>
+    :root {
+      --bg-grad-1: #eef2ff;
+      --bg-grad-2: #e0f2fe;
+      --bg-grad-3: #f5f3ff;
+      --card: rgba(255, 255, 255, 0.95);
+      --text: #0f172a;
+      --muted: #526075;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --accent: #10b981;
+      --tg: #0088cc;
+      --danger: #ef4444;
+      --border: rgba(148, 163, 184, 0.28);
+      --shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(59, 130, 246, 0.2), transparent 36%),
+        radial-gradient(circle at 88% 14%, rgba(168, 85, 247, 0.18), transparent 38%),
+        radial-gradient(circle at 50% 85%, rgba(16, 185, 129, 0.15), transparent 45%),
+        linear-gradient(160deg, var(--bg-grad-1) 0%, var(--bg-grad-2) 52%, var(--bg-grad-3) 100%);
+      color: var(--text);
+      padding-bottom: 104px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 14px;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.4px;
+    }
+
+    .brand span {
+      background: linear-gradient(90deg, #2563eb, #7c3aed);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .icon-btn {
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 7px 10px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .icon-btn.active {
+      background: #dbeafe;
+      border-color: var(--primary);
+      color: var(--primary-dark);
+    }
+
+    .cart-btn {
+      background: linear-gradient(135deg, #2563eb, #4f46e5);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 8px 13px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 14px rgba(37, 99, 235, 0.28);
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.96);
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+      background: #fff;
+    }
+
+    .hero {
+      margin: 14px 16px;
+      padding: 20px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 52%, #7c3aed 100%);
+      color: #fff;
+      box-shadow: 0 14px 30px rgba(29, 78, 216, 0.24);
+    }
+
+    .hero-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .hero h1 {
+      font-size: 1.26rem;
+      margin-bottom: 6px;
+    }
+
+    .hero p {
+      font-size: 0.85rem;
+      opacity: 0.94;
+      line-height: 1.45;
+    }
+
+    .controls-row {
+      display: flex;
+      gap: 8px;
+      padding: 0 16px 10px;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+
+    .categories {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      flex: 1;
+    }
+
+    .categories::-webkit-scrollbar {
+      display: none;
+    }
+
+    .cat-btn {
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--text);
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .cat-btn.active {
+      background: linear-gradient(135deg, #2563eb, #6366f1);
+      color: #fff;
+      border-color: transparent;
+    }
+
+    .sort-select {
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.96);
+      color: var(--text);
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .status-bar {
+      padding: 0 16px 10px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+      gap: 12px;
+      padding: 0 16px;
+    }
+
+    .card {
+      background: var(--card);
+      backdrop-filter: blur(8px);
+      border-radius: 16px;
+      padding: 12px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      gap: 4px;
+    }
+
+    .badge {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: #eff6ff;
+      padding: 3px 8px;
+      border-radius: 8px;
+    }
+
+    .badge.laptop {
+      color: #7c3aed;
+      background: #f3e8ff;
+    }
+
+    .stock {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: #059669;
+      text-align: right;
+    }
+
+    .img-box {
+      height: 122px;
+      border-radius: 12px;
+      background: linear-gradient(145deg, #e0e7ff, #f0f9ff);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 8px;
+      cursor: pointer;
+      overflow: hidden;
+    }
+
+    .img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      line-height: 1.3;
+      cursor: pointer;
+    }
+
+    .specs {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 3px;
+      line-height: 1.35;
+    }
+
+    .price {
+      font-size: 0.96rem;
+      font-weight: 800;
+      margin-top: 7px;
+    }
+
+    .installment-hint {
+      font-size: 0.73rem;
+      color: var(--primary-dark);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .card-btns {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 6px;
+    }
+
+    .add-btn {
+      padding: 9px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: #fff;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .add-btn:active {
+      background: var(--primary);
+    }
+
+    .info-btn {
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #f8fafc;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .load-more-wrap {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+      padding: 20px 16px 8px;
+    }
+
+    .load-more-btn {
+      border: none;
+      border-radius: 12px;
+      padding: 11px 18px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      background: linear-gradient(135deg, #2563eb, #4f46e5);
+      color: #fff;
+      box-shadow: 0 8px 18px rgba(37, 99, 235, 0.24);
+    }
+
+    .load-all-btn {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 16px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--text);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.58);
+      backdrop-filter: blur(4px);
+      display: none;
+      justify-content: center;
+      align-items: flex-end;
+      z-index: 60;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 560px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      border-radius: 22px 22px 0 0;
+      padding: 20px 16px 30px;
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .close-btn {
+      border: none;
+      background: #f1f5f9;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 1.05rem;
+      cursor: pointer;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      gap: 10px;
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .qty-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .summary-box {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 14px;
+      padding: 12px;
+      margin: 14px 0;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 6px;
+      font-size: 0.9rem;
+    }
+
+    .summary-row:last-child {
+      margin-bottom: 0;
+      font-weight: 800;
+      font-size: 1.02rem;
+      padding-top: 6px;
+      border-top: 1px dashed #93c5fd;
+    }
+
+    .form-group {
+      margin-bottom: 11px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 0.92rem;
+      background: #fff;
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    .checkout-btn {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #fff;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tg-btn {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #0088cc, #0284c7);
+      color: #fff;
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .danger-btn {
+      padding: 6px 10px;
+      border: none;
+      border-radius: 8px;
+      background: var(--danger);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .history-item, .admin-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      background: #ffffff;
+      font-size: 0.85rem;
+    }
+
+    .admin-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      z-index: 120;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="top-bar">
+      <div class="brand">Phone<span>Hub</span> 500+</div>
+      <div class="header-actions">
+        <button class="icon-btn" id="currency-btn" onclick="toggleCurrency()">UZS</button>
+        <button class="icon-btn" id="music-btn" onclick="toggleSynthBeat()">🎵 Beat</button>
+        <button class="icon-btn" onclick="openAdmin()">⚙️ Admin</button>
+        <button class="icon-btn" onclick="openHistory()">Tarix (<span id="history-count">0</span>)</button>
+        <button class="cart-btn" onclick="openCart()">Savatcha (<span id="cart-count">0</span>)</button>
+      </div>
+    </div>
+    <input
+      type="text"
+      id="search-input"
+      class="search-input"
+      placeholder="586 ta model ichidan qidiring (iPhone, Galaxy, Redmi, MacBook, ASUS, Lenovo...)"
+      oninput="resetAndRender()"
+    />
+  </header>
+
+  <section class="hero">
+    <span class="hero-tag">500+ YANGI MODEL • SMARTFON VA NOUTBUKLAR • GRADIENT DIZAYN</span>
+    <h1>Smartfonlar va Noutbuklar Super Katalogi</h1>
+    <p>Yuzlab smartfon va noutbuk konfiguratsiyalari, haqiqiy foto rasmlar, muddatli to‘lov kalkulyatori va Telegram buyurtma.</p>
+  </section>
+
+  <div class="controls-row">
+    <div class="categories" id="categories">
+      <button class="cat-btn active" onclick="selectCategory('all', this)">Barchasi</button>
+      <button class="cat-btn" onclick="selectCategory('phones', this)">📱 Telefonlar</button>
+      <button class="cat-btn" onclick="selectCategory('laptops', this)">💻 Noutbuklar</button>
+      <button class="cat-btn" onclick="selectCategory('iPhone', this)">iPhone</button>
+      <button class="cat-btn" onclick="selectCategory('Samsung', this)">Samsung</button>
+      <button class="cat-btn" onclick="selectCategory('Xiaomi', this)">Xiaomi</button>
+      <button class="cat-btn" onclick="selectCategory('Honor', this)">Honor</button>
+      <button class="cat-btn" onclick="selectCategory('Pixel', this)">Pixel</button>
+      <button class="cat-btn" onclick="selectCategory('MacBook', this)">MacBook</button>
+      <button class="cat-btn" onclick="selectCategory('ASUS', this)">ASUS</button>
+      <button class="cat-btn" onclick="selectCategory('Lenovo', this)">Lenovo</button>
+      <button class="cat-btn" onclick="selectCategory('HP', this)">HP</button>
+      <button class="cat-btn" onclick="selectCategory('Acer', this)">Acer</button>
+      <button class="cat-btn" onclick="selectCategory('MSI', this)">MSI</button>
+      <button class="cat-btn" onclick="selectCategory('Dell', this)">Dell</button>
+    </div>
+    <select class="sort-select" id="sort-select" onchange="resetAndRender()">
+      <option value="default">Saralash</option>
+      <option value="price-asc">Arzonroq</option>
+      <option value="price-desc">Qimmatroq</option>
+    </select>
+  </div>
+
+  <div class="status-bar" id="status-bar">Ko‘rsatilmoqda</div>
+  <main class="grid" id="product-grid"></main>
+  <div class="load-more-wrap" id="load-more-wrap"></div>
+
+  <!-- Mahsulot batafsil oynasi -->
+  <div class="modal-backdrop" id="detail-modal" onclick="closeModalOnBackdrop(event, 'detail-modal')">
+    <div class="modal" id="detail-content"></div>
+  </div>
+
+  <!-- Savatcha va Buyurtma oynasi -->
+  <div class="modal-backdrop" id="cart-modal" onclick="closeModalOnBackdrop(event, 'cart-modal')">
+    <div class="modal">
+      <div class="modal-head">
+        <h2>Savatcha va Buyurtma</h2>
+        <button class="close-btn" onclick="closeModal('cart-modal')">✕</button>
+      </div>
+
+      <div id="cart-items"></div>
+
+      <div class="form-group" style="margin-top: 12px;">
+        <label for="payment-plan">To‘lov turi</label>
+        <select id="payment-plan" onchange="renderCart()">
+          <option value="cash">Naqd / Karta (100%)</option>
+          <option value="3">Muddatli to‘lov — 3 oy (+10%)</option>
+          <option value="6">Muddatli to‘lov — 6 oy (+18%)</option>
+          <option value="12">Muddatli to‘lov — 12 oy (+30%)</option>
+        </select>
+      </div>
+
+      <div class="summary-box">
+        <div class="summary-row">
+          <span>Mahsulotlar:</span>
+          <span id="subtotal-price">0 so‘m</span>
+        </div>
+        <div class="summary-row">
+          <span>Jami summa:</span>
+          <span id="final-price">0 so‘m</span>
+        </div>
+        <div class="summary-row" id="monthly-row" style="display: none; color: var(--primary-dark);">
+          <span>Oylik to‘lov:</span>
+          <span id="monthly-price">0 so‘m/oy</span>
+        </div>
+      </div>
+
+      <form id="order-form" onsubmit="submitOrder(event, false)">
+        <div class="form-group">
+          <label for="customer-name">Ismingiz</label>
+          <input type="text" id="customer-name" required placeholder="Masalan: Javohir" />
+        </div>
+        <div class="form-group">
+          <label for="customer-phone">Telefon raqamingiz</label>
+          <input type="tel" id="customer-phone" required placeholder="+998 90 123 45 67" />
+        </div>
+        <div class="form-group">
+          <label for="delivery-type">Olish usuli</label>
+          <select id="delivery-type">
+            <option value="Do‘kondan olib ketish">Do‘kondan olib ketish</option>
+            <option value="Yetkazib berish">Yetkazib berish</option>
+          </select>
+        </div>
+
+        <div class="btn-row">
+          <button type="submit" class="checkout-btn">Buyurtmani saqlash</button>
+          <button type="button" class="tg-btn" onclick="submitOrder(event, true)">Telegram orqali yuborish</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Buyurtmalar tarixi oynasi -->
+  <div class="modal-backdrop" id="history-modal" onclick="closeModalOnBackdrop(event, 'history-modal')">
+    <div class="modal">
+      <div class="modal-head">
+        <h2>Buyurtmalar tarixi</h2>
+        <button class="close-btn" onclick="closeModal('history-modal')">✕</button>
+      </div>
+      <div id="history-list"></div>
+    </div>
+  </div>
+
+  <!-- Admin Panel oynasi -->
+  <div class="modal-backdrop" id="admin-modal" onclick="closeModalOnBackdrop(event, 'admin-modal')">
+    <div class="modal">
+      <div class="modal-head">
+        <h2>Admin Boshqaruv Paneli</h2>
+        <button class="close-btn" onclick="closeModal('admin-modal')">✕</button>
+      </div>
+
+      <div class="form-group">
+        <label for="usd-rate-input">1 USD kursi (so‘mda)</label>
+        <div style="display: flex; gap: 8px;">
+          <input type="number" id="usd-rate-input" value="12850" />
+          <button type="button" class="add-btn" style="white-space: nowrap;" onclick="updateUsdRate()">Saqlash</button>
+        </div>
+      </div>
+
+      <hr style="border: none; border-top: 1px solid var(--border); margin: 14px 0;" />
+      <h3 style="font-size: 1rem; margin-bottom: 10px;">+ Yangi mahsulot qo‘shish</h3>
+
+      <form onsubmit="addNewProduct(event)">
+        <div class="form-group">
+          <label>Turi</label>
+          <select id="new-type">
+            <option value="phone">Smartfon</option>
+            <option value="laptop">Noutbuk</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Brend</label>
+          <select id="new-brand">
+            <option value="iPhone">iPhone</option>
+            <option value="Samsung">Samsung</option>
+            <option value="Xiaomi">Xiaomi</option>
+            <option value="Honor">Honor</option>
+            <option value="Pixel">Pixel</option>
+            <option value="MacBook">MacBook</option>
+            <option value="ASUS">ASUS</option>
+            <option value="Lenovo">Lenovo</option>
+            <option value="HP">HP</option>
+            <option value="Acer">Acer</option>
+            <option value="MSI">MSI</option>
+            <option value="Dell">Dell</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Model nomi</label>
+          <input type="text" id="new-name" required placeholder="Masalan: MacBook Pro 16 M4" />
+        </div>
+        <div class="form-group">
+          <label>Xususiyatlari</label>
+          <input type="text" id="new-specs" required placeholder="16 GB RAM • 512 GB SSD" />
+        </div>
+        <div class="form-group">
+          <label>Haqiqiy rasm URL manzili (ixtiyoriy)</label>
+          <input type="url" id="new-img" placeholder="https://..." />
+        </div>
+        <div class="form-group">
+          <label>Ranglar (vergul bilan)</label>
+          <input type="text" id="new-colors" value="Space Black, Silver" />
+        </div>
+        <div class="form-group">
+          <label>Narxi (so‘mda)</label>
+          <input type="number" id="new-price" required placeholder="18500000" />
+        </div>
+        <button type="submit" class="checkout-btn" style="margin-bottom: 16px;">Ro‘yxatga qo‘shish</button>
+      </form>
+
+      <h3 style="font-size: 1rem; margin-bottom: 10px;">Mavjud mahsulotlar (<span id="admin-total-models">0</span>)</h3>
+      <div id="admin-product-list"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const TELEGRAM_USERNAME = "your_store_username";
+    const ADMIN_PIN = "1234";
+
+    const REAL_PHOTOS = {
+      phone: [
+        "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=600&q=80",
+        "https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?auto=format&fit=crop&w=600&q=80",
+        "https://images.unsplash.com/photo-1580910051074-3eb694886505?auto=format&fit=crop&w=600&q=80",
+        "https://images.unsplash.com/photo-1565849904461-04a58ad377e0?auto=format&fit=crop&w=600&q=80",
+        "https://images.unsplash.com/photo-1605236453806-6ff36851218e?auto=format&fit=crop&w=600&q=80"
+      ],
+      laptop: [
+        "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=600&q=80",
+        "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=600&q=80",
+        "https://images.unsplash.com/photo-1541807084-5c52b6b3adef?auto=format&fit=crop&w=600&q=80",
+        "https://images.unsplash.com/photo-1525547719571-a2d4ac8945e2?auto=format&fit=crop&w=600&q=80",
+        "https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?auto=format&fit=crop&w=600&q=80"
+      ]
+    };
+
+    const brandPalettes = {
+      iPhone: ["#1e293b", "#3b82f6"],
+      Samsung: ["#0f172a", "#0284c7"],
+      Xiaomi: ["#ea580c", "#f59e0b"],
+      Honor: ["#0d9488", "#2563eb"],
+      Pixel: ["#16a34a", "#0284c7"],
+      MacBook: ["#334155", "#64748b"],
+      ASUS: ["#1e1b4b", "#7c3aed"],
+      Lenovo: ["#991b1b", "#dc2626"],
+      HP: ["#0369a1", "#0ea5e9"],
+      Acer: ["#15803d", "#22c55e"],
+      MSI: ["#7f1d1d", "#ef4444"],
+      Dell: ["#0369a1", "#1d4ed8"]
+    };
+
+    const fallbackCache = {};
+    function getFallbackPhoto(item) {
+      const key = `fb_${item.brand}_${item.type}`;
+      if (fallbackCache[key]) return fallbackCache[key];
+
+      const canvas = document.createElement("canvas");
+      canvas.width = 300;
+      canvas.height = 180;
+      const ctx = canvas.getContext("2d");
+
+      const [c1, c2] = brandPalettes[item.brand] || ["#1e293b", "#2563eb"];
+      const grad = ctx.createLinearGradient(0, 0, 300, 180);
+      grad.addColorStop(0, c1);
+      grad.addColorStop(1, c2);
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 300, 180);
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 18px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(item.brand, 150, 82);
+
+      ctx.fillStyle = "#e2e8f0";
+      ctx.font = "12px sans-serif";
+      ctx.fillText(item.type === "laptop" ? "Laptop Studio" : "Smartphone Studio", 150, 110);
+
+      const url = canvas.toDataURL("image/jpeg", 0.82);
+      fallbackCache[key] = url;
+      return url;
+    }
+
+    // Asosiy bazaviy modellar
+    const baseItems = [
+      ["phone", "iPhone", "iPhone 17 Pro Max", "A19 Pro • 6.9\" ProMotion", 17900000, ["Desert Titanium", "Black Titanium"]],
+      ["phone", "iPhone", "iPhone 17 Pro", "A19 Pro • 120Hz OLED", 15800000, ["Natural Titanium", "Black Titanium"]],
+      ["phone", "iPhone", "iPhone 17", "A19 chip • Dynamic Island", 12100000, ["Black", "White", "Teal"]],
+      ["phone", "iPhone", "iPhone 16 Pro Max", "A18 Pro • 4K 120fps", 15200000, ["Desert Titanium", "Natural Titanium"]],
+      ["phone", "iPhone", "iPhone 16 Pro", "A18 Pro • Camera Control", 13400000, ["Natural Titanium", "White Titanium"]],
+      ["phone", "iPhone", "iPhone 16", "A18 chip • Action Button", 10200000, ["Ultramarine", "Pink", "Black"]],
+      ["phone", "iPhone", "iPhone 15 Pro Max", "A17 Pro • 5x Telephoto", 13200000, ["Natural Titanium", "Blue Titanium"]],
+      ["phone", "iPhone", "iPhone 15 Pro", "A17 Pro • Titan korpus", 11800000, ["Natural Titanium", "Black Titanium"]],
+      ["phone", "iPhone", "iPhone 15", "A16 Bionic • USB-C", 8800000, ["Black", "Blue", "Pink"]],
+      ["phone", "iPhone", "iPhone 14 Pro", "A16 Bionic • 48MP", 9600000, ["Deep Purple", "Space Black"]],
+      ["phone", "iPhone", "iPhone 14", "A15 Bionic • OLED", 7600000, ["Midnight", "Starlight", "Blue"]],
+      ["phone", "iPhone", "iPhone 13", "A15 Bionic • Dual Camera", 6500000, ["Midnight", "Starlight", "Blue"]],
+
+      ["phone", "Samsung", "Galaxy S26 Ultra", "S-Pen • Galaxy AI • 120Hz", 16800000, ["Titanium Black", "Titanium Gray"]],
+      ["phone", "Samsung", "Galaxy S25 Ultra", "200MP • S-Pen • Snapdragon", 14200000, ["Titanium Silverblue", "Titanium Black"]],
+      ["phone", "Samsung", "Galaxy S24 Ultra", "Titanium • S-Pen • AMOLED", 12400000, ["Titanium Gray", "Titanium Black"]],
+      ["phone", "Samsung", "Galaxy S24", "120Hz AMOLED • Galaxy AI", 8400000, ["Onyx Black", "Marble Gray"]],
+      ["phone", "Samsung", "Galaxy Z Fold 6", "7.6\" Foldable • Multi-window", 18500000, ["Silver Shadow", "Navy"]],
+      ["phone", "Samsung", "Galaxy Z Flip 6", "50MP FlexCam • Compact", 11300000, ["Blue", "Mint", "Silver Shadow"]],
+      ["phone", "Samsung", "Galaxy A56 5G", "45W • IP67 • Super AMOLED", 4950000, ["Awesome Graphite", "Awesome Lightgray"]],
+      ["phone", "Samsung", "Galaxy A55 5G", "Metall ramka • 120Hz • 5000 mAh", 4350000, ["Awesome Navy", "Awesome Iceblue"]],
+      ["phone", "Samsung", "Galaxy A35 5G", "5000 mAh • OIS • AMOLED", 3450000, ["Awesome Navy", "Awesome Iceblue"]],
+      ["phone", "Samsung", "Galaxy A16", "6 yil yangilanish • AMOLED", 2350000, ["Blue Black", "Light Gray"]],
+      ["phone", "Samsung", "Galaxy A15", "90Hz AMOLED • 5000 mAh", 2050000, ["Blue Black", "Light Blue"]],
+
+      ["phone", "Xiaomi", "Xiaomi 15 Ultra", "Leica 1-inch • Flagship", 14900000, ["Silver Chrome", "Black"]],
+      ["phone", "Xiaomi", "Xiaomi 14T Pro", "Leica • 120W HyperCharge", 7400000, ["Titan Gray", "Titan Blue"]],
+      ["phone", "Xiaomi", "Xiaomi 14T", "Leica • 144Hz CrystalRes", 5900000, ["Titan Gray", "Lemon Green"]],
+      ["phone", "Xiaomi", "Redmi Note 14 Pro+ 5G", "200MP • IP68 • 120W", 4850000, ["Midnight Black", "Lavender Purple"]],
+      ["phone", "Xiaomi", "Redmi Note 14 Pro 5G", "1.5K AMOLED • OIS", 3900000, ["Midnight Black", "Coral Green"]],
+      ["phone", "Xiaomi", "Redmi Note 14", "108MP • 5500 mAh • 120Hz", 2550000, ["Midnight Black", "Mist Purple"]],
+      ["phone", "Xiaomi", "Redmi Note 13 Pro+ 5G", "120W • Curved AMOLED", 4250000, ["Midnight Black", "Moonlight White"]],
+      ["phone", "Xiaomi", "Redmi Note 13", "120Hz AMOLED • 108MP", 2150000, ["Midnight Black", "Mint Green"]],
+      ["phone", "Xiaomi", "Poco F7 Pro", "2K 120Hz • High Performance", 6100000, ["Black", "Silver"]],
+      ["phone", "Xiaomi", "Poco X7 Pro 5G", "6000 mAh • 90W Turbo", 4450000, ["Black/Yellow", "Green"]],
+      ["phone", "Xiaomi", "Poco X6 Pro 5G", "Dimensity 8300 • 120Hz", 3950000, ["Black", "Yellow"]],
+
+      ["phone", "Honor", "Honor Magic 7 Pro", "200MP Periscope • AI", 12900000, ["Lunar Shadow Grey", "Black"]],
+      ["phone", "Honor", "Honor 200 Pro", "Studio Portrait • 100W", 6700000, ["Ocean Cyan", "Moonlight White"]],
+      ["phone", "Honor", "Honor X9c 5G", "6600 mAh • Anti-Drop", 4250000, ["Titanium Purple", "Titanium Black"]],
+      ["phone", "Honor", "Honor X9b 5G", "Mustahkam ekran • 5800 mAh", 3650000, ["Sunrise Orange", "Midnight Black"]],
+      ["phone", "Honor", "Honor X8b", "108MP • Ultra-slim", 2650000, ["Glamorous Green", "Titanium Silver"]],
+
+      ["phone", "Pixel", "Google Pixel 9 Pro XL", "Gemini AI • Super Actua", 13600000, ["Obsidian", "Porcelain", "Hazel"]],
+      ["phone", "Pixel", "Google Pixel 9 Pro", "Tensor G4 • Pro Camera", 12200000, ["Obsidian", "Porcelain"]],
+      ["phone", "Pixel", "Google Pixel 9", "Tensor G4 • Pure Android", 9600000, ["Obsidian", "Porcelain", "Wintergreen"]],
+      ["phone", "Pixel", "Google Pixel 8 Pro", "Pro Controls • OLED", 8900000, ["Obsidian", "Bay"]],
+      ["phone", "Pixel", "Google Pixel 8a", "120Hz Actua • AI Camera", 5800000, ["Obsidian", "Aloe"]],
+
+      ["laptop", "MacBook", "MacBook Pro 16 M4 Max", "Liquid Retina XDR • 16.2\"", 44500000, ["Space Black", "Silver"]],
+      ["laptop", "MacBook", "MacBook Pro 16 M4 Pro", "XDR Display • Pro Audio", 32800000, ["Space Black", "Silver"]],
+      ["laptop", "MacBook", "MacBook Pro 14 M4 Pro", "14.2\" XDR • Thunderbolt 5", 26400000, ["Space Black", "Silver"]],
+      ["laptop", "MacBook", "MacBook Pro 14 M4", "10-Core CPU • Retina XDR", 21200000, ["Space Black", "Silver"]],
+      ["laptop", "MacBook", "MacBook Pro 14 M3", "Retina XDR • Studio Ready", 18900000, ["Space Gray", "Silver"]],
+      ["laptop", "MacBook", "MacBook Air 15 M4", "15.3\" Liquid Retina", 17400000, ["Midnight", "Starlight", "Sky Blue"]],
+      ["laptop", "MacBook", "MacBook Air 15 M3", "15.3\" Retina • MagSafe", 16800000, ["Midnight", "Starlight", "Space Gray"]],
+      ["laptop", "MacBook", "MacBook Air 13 M4", "Fanless • 18h Battery", 14800000, ["Midnight", "Starlight", "Sky Blue"]],
+      ["laptop", "MacBook", "MacBook Air 13 M3", "18 soat batareya • Wi-Fi 6E", 13600000, ["Midnight", "Starlight", "Space Gray"]],
+      ["laptop", "MacBook", "MacBook Air 13 M2", "MagSafe 3 • Liquid Retina", 11800000, ["Midnight", "Starlight", "Space Gray"]],
+      ["laptop", "MacBook", "MacBook Air 13 M1", "Apple M1 • Silent Design", 8900000, ["Space Gray", "Silver", "Gold"]],
+
+      ["laptop", "ASUS", "ASUS ROG Zephyrus G16", "RTX 4070 • OLED • Gaming", 27500000, ["Eclipse Gray", "Platinum White"]],
+      ["laptop", "ASUS", "ASUS ROG Strix G16", "Core i9 • RTX 4060 • 240Hz", 19800000, ["Eclipse Gray"]],
+      ["laptop", "ASUS", "ASUS TUF Gaming A15", "Ryzen 7 • RTX 4060 • 144Hz", 13400000, ["Mecha Gray", "Jaeger Gray"]],
+      ["laptop", "ASUS", "ASUS TUF Gaming F15", "Core i7 • RTX 4050 • Gaming", 11600000, ["Mecha Gray"]],
+      ["laptop", "ASUS", "ASUS Zenbook 14 OLED", "Core Ultra 7 • 120Hz OLED", 13900000, ["Ponder Blue", "Foggy Silver"]],
+      ["laptop", "ASUS", "ASUS Vivobook S 15 OLED", "Snapdragon X Elite • OLED", 12200000, ["Cool Silver"]],
+      ["laptop", "ASUS", "ASUS Vivobook 15", "Core i5 • FHD • Everyday", 7400000, ["Quiet Blue", "Cool Silver"]],
+
+      ["laptop", "Lenovo", "Lenovo ThinkPad X1 Carbon G12", "Core Ultra 7 • 1.09kg • Pro", 24900000, ["Black"]],
+      ["laptop", "Lenovo", "Lenovo Legion Pro 7i", "Core i9 • RTX 4080 • QHD+", 31200000, ["Onyx Grey"]],
+      ["laptop", "Lenovo", "Lenovo Legion Pro 5i", "Core i9 • RTX 4070 • 165Hz", 22400000, ["Onyx Grey"]],
+      ["laptop", "Lenovo", "Lenovo LOQ 15IRX9", "Core i7 • RTX 4060 • Gaming", 12800000, ["Luna Grey"]],
+      ["laptop", "Lenovo", "Lenovo Yoga Slim 7i", "Core Ultra 7 • OLED • Slim", 13500000, ["Luna Grey"]],
+      ["laptop", "Lenovo", "Lenovo IdeaPad Slim 5", "Ryzen 7 • Aluminum • FHD+", 8900000, ["Cloud Grey", "Abyss Blue"]],
+      ["laptop", "Lenovo", "Lenovo IdeaPad Slim 3", "Core i5 • Fast SSD • Office", 6200000, ["Arctic Grey"]],
+
+      ["laptop", "HP", "HP Spectre x360 14", "2.8K OLED Touch • 2-in-1", 21500000, ["Nightfall Black", "Slate Blue"]],
+      ["laptop", "HP", "HP Omen 16 Gaming", "Core i7 • RTX 4060 • 165Hz", 15900000, ["Shadow Black"]],
+      ["laptop", "HP", "HP Victus 16", "Core i7 • RTX 4060 • Gaming", 13500000, ["Mica Silver", "Performance Blue"]],
+      ["laptop", "HP", "HP Victus 15", "Ryzen 5 • RTX 4050 • 144Hz", 9800000, ["Mica Silver"]],
+      ["laptop", "HP", "HP Pavilion 15", "Core i5 • FHD • Multimedia", 7600000, ["Natural Silver", "Warm Gold"]],
+
+      ["laptop", "Acer", "Acer Predator Helios Neo 16", "Core i7 • RTX 4060 • 165Hz", 16400000, ["Obsidian Black"]],
+      ["laptop", "Acer", "Acer Nitro V 15", "Core i5 • RTX 4050 • Gaming", 9600000, ["Obsidian Black"]],
+      ["laptop", "Acer", "Acer Swift Go 14 OLED", "Core Ultra 7 • OLED • Light", 11200000, ["Pure Silver"]],
+      ["laptop", "Acer", "Acer Aspire 5", "Core i5 • 15.6\" • Office", 7200000, ["Steel Gray"]],
+
+      ["laptop", "MSI", "MSI Raider GE78 HX", "Core i9 • RTX 4080 • 240Hz", 34500000, ["Core Black"]],
+      ["laptop", "MSI", "MSI Stealth 16 Studio", "RTX 4070 • QHD+ • Creator", 24600000, ["Pure White", "Star Blue"]],
+      ["laptop", "MSI", "MSI Katana 15 B13V", "Core i7 • RTX 4060 • Gaming", 14200000, ["Black"]],
+      ["laptop", "MSI", "MSI Modern 15 H", "Core i5 • Thin & Light", 7300000, ["Classic Black", "Urban Silver"]],
+
+      ["laptop", "Dell", "Dell XPS 16", "OLED • RTX 4060 • InfinityEdge", 29500000, ["Platinum Silver"]],
+      ["laptop", "Dell", "Dell XPS 13 Plus", "Core i7 • OLED • Ultrabook", 19800000, ["Graphite", "Platinum"]],
+      ["laptop", "Dell", "Dell Inspiron 15 3520", "Core i5 • 120Hz • Office", 6900000, ["Carbon Black"]]
+    ];
+
+    // Asosiy 86 ta + 500 ta yangi konfiguratsiya/model = 586 ta mahsulot
+    const phoneConfigs = [
+      ["128 GB • 8 GB RAM", 0],
+      ["256 GB • 8 GB RAM", 550000],
+      ["256 GB • 12 GB RAM", 1150000],
+      ["512 GB • 12 GB RAM", 2100000],
+      ["512 GB • 16 GB RAM", 2950000],
+      ["1 TB • 16 GB RAM", 4200000]
+    ];
+
+    const laptopConfigs = [
+      ["8 GB RAM • 512 GB SSD", 0],
+      ["16 GB RAM • 512 GB SSD", 1400000],
+      ["16 GB RAM • 1 TB SSD", 2500000],
+      ["32 GB RAM • 1 TB SSD", 5400000],
+      ["32 GB RAM • 2 TB SSD", 8200000],
+      ["64 GB RAM • 2 TB SSD", 13500000]
+    ];
+
+    const editions = ["Global", "Uzbekistan Official", "Creator Edition", "Plus Pack"];
+
+    function build586Catalog() {
+      const result = [];
+      let id = 1;
+
+      // 1) 86 ta asosiy model
+      baseItems.forEach((b, idx) => {
+        const type = b[0];
+        const pool = REAL_PHOTOS[type];
+        result.push({
+          id: id++,
+          type,
+          brand: b[1],
+          name: b[2],
+          specs: b[3],
+          price: b[4],
+          colors: b[5],
+          imgUrl: pool[idx % pool.length],
+          desc: `${b[2]} — rasmiy kafolatli original ${type === "laptop" ? "noutbuk" : "smartfon"}. ${b[3]}.`,
+          stock: idx % 9 === 0 ? "Kam qoldi" : "Sotuvda bor"
+        });
+      });
+
+      // 2) 500 ta qo'shimcha model (250 ta telefon + 250 ta noutbuk)
+      const phoneBases = baseItems.filter(x => x[0] === "phone");
+      const laptopBases = baseItems.filter(x => x[0] === "laptop");
+
+      for (let i = 0; i < 250; i++) {
+        const src = phoneBases[i % phoneBases.length];
+        const cfg = phoneConfigs[i % phoneConfigs.length];
+        const ed = editions[Math.floor(i / phoneBases.length) % editions.length];
+        const variantNum = Math.floor(i / 44) + 1;
+        const name = `${src[2]} (${ed} #${variantNum})`;
+        const price = Math.max(1150000, src[4] + cfg[1] + (i % 5) * 120000);
+        result.push({
+          id: id++,
+          type: "phone",
+          brand: src[1],
+          name,
+          specs: `${cfg[0]} • ${src[3]}`,
+          price,
+          colors: src[5],
+          imgUrl: REAL_PHOTOS.phone[i % REAL_PHOTOS.phone.length],
+          desc: `${name} — kengaytirilgan xotira va rasmiy kafolat bilan taqdim etiladi.`,
+          stock: i % 7 === 0 ? "Kam qoldi" : "Sotuvda bor"
+        });
+      }
+
+      for (let i = 0; i < 250; i++) {
+        const src = laptopBases[i % laptopBases.length];
+        const cfg = laptopConfigs[i % laptopConfigs.length];
+        const ed = editions[Math.floor(i / laptopBases.length) % editions.length];
+        const variantNum = Math.floor(i / 42) + 1;
+        const name = `${src[2]} (${ed} #${variantNum})`;
+        const price = Math.max(4500000, src[4] + cfg[1] + (i % 5) * 250000);
+        result.push({
+          id: id++,
+          type: "laptop",
+          brand: src[1],
+          name,
+          specs: `${cfg[0]} • ${src[3]}`,
+          price,
+          colors: src[5],
+          imgUrl: REAL_PHOTOS.laptop[i % REAL_PHOTOS.laptop.length],
+          desc: `${name} — ish, o‘qish va yuqori unumdorlik uchun kuchaytirilgan konfiguratsiya.`,
+          stock: i % 8 === 0 ? "Kam qoldi" : "Sotuvda bor"
+        });
+      }
+
+      return result;
+    }
+
+    const defaultProducts = build586Catalog();
+
+    let products = JSON.parse(localStorage.getItem("phonehub_500_products") || "null") || defaultProducts;
+    let cart = JSON.parse(localStorage.getItem("phonehub_500_cart") || "[]");
+    let orders = JSON.parse(localStorage.getItem("phonehub_500_orders") || "[]");
+    let usdRate = Number(localStorage.getItem("phonehub_usd_rate") || 12850);
+    let currency = "UZS";
+    let selectedCategory = "all";
+    let visibleLimit = 48;
+
+    function formatPrice(amountUzs) {
+      if (currency === "USD") {
+        const usd = (amountUzs / usdRate).toFixed(0);
+        return "$" + usd.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+      }
+      return Math.round(amountUzs).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " so‘m";
+    }
+
+    function toggleCurrency() {
+      currency = currency === "UZS" ? "USD" : "UZS";
+      const btn = document.getElementById("currency-btn");
+      btn.textContent = currency;
+      btn.classList.toggle("active", currency === "USD");
+      renderProducts();
+      renderCart();
+      showToast(`Valyuta: ${currency} (1$ = ${usdRate} so‘m)`);
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2200);
+    }
+
+    function saveState() {
+      localStorage.setItem("phonehub_500_products", JSON.stringify(products));
+      localStorage.setItem("phonehub_500_cart", JSON.stringify(cart));
+      localStorage.setItem("phonehub_500_orders", JSON.stringify(orders));
+      localStorage.setItem("phonehub_usd_rate", String(usdRate));
+      updateBadges();
+    }
+
+    function updateBadges() {
+      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById("cart-count").textContent = totalQty;
+      document.getElementById("history-count").textContent = orders.length;
+    }
+
+    function selectCategory(cat, btn) {
+      selectedCategory = cat;
+      visibleLimit = 48;
+      document.querySelectorAll(".cat-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderProducts();
+    }
+
+    function resetAndRender() {
+      visibleLimit = 48;
+      renderProducts();
+    }
+
+    function loadMore(all = false) {
+      if (all) {
+        visibleLimit = products.length;
+      } else {
+        visibleLimit += 48;
+      }
+      renderProducts();
+    }
+
+    function getFilteredList() {
+      const query = document.getElementById("search-input").value.trim().toLowerCase();
+      const sort = document.getElementById("sort-select").value;
+
+      let list = products.filter((p) => {
+        let matchesCat = false;
+        if (selectedCategory === "all") matchesCat = true;
+        else if (selectedCategory === "phones") matchesCat = p.type === "phone";
+        else if (selectedCategory === "laptops") matchesCat = p.type === "laptop";
+        else matchesCat = p.brand === selectedCategory;
+
+        const matchesQuery =
+          !query ||
+          p.name.toLowerCase().includes(query) ||
+          p.brand.toLowerCase().includes(query) ||
+          p.specs.toLowerCase().includes(query);
+        return matchesCat && matchesQuery;
+      });
+
+      if (sort === "price-asc") list.sort((a, b) => a.price - b.price);
+      if (sort === "price-desc") list.sort((a, b) => b.price - a.price);
+
+      return list;
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById("product-grid");
+      const statusBar = document.getElementById("status-bar");
+      const loadWrap = document.getElementById("load-more-wrap");
+
+      const fullList = getFilteredList();
+      const shownList = fullList.slice(0, visibleLimit);
+
+      statusBar.textContent = `Ko‘rsatilmoqda: ${shownList.length} / ${fullList.length} ta mahsulot (Jami baza: ${products.length})`;
+
+      if (fullList.length === 0) {
+        grid.innerHTML = `<p style="grid-column: 1 / -1; text-align: center; color: #526075; padding: 28px;">Qidiruv bo‘yicha model topilmadi.</p>`;
+        loadWrap.innerHTML = "";
+        return;
+      }
+
+      grid.innerHTML = shownList
+        .map((p) => {
+          const monthly12 = (p.price * 1.3) / 12;
+          const fbSrc = getFallbackPhoto(p);
+          return `
+            <div class="card">
+              <div>
+                <div class="card-top">
+                  <span class="badge ${p.type === "laptop" ? "laptop" : ""}">${p.brand}</span>
+                  <span class="stock">${p.stock}</span>
+                </div>
+                <div class="img-box" onclick="openDetail(${p.id})">
+                  <img src="${p.imgUrl}" alt="${p.name}" loading="lazy" onerror="this.onerror=null;this.src='${fbSrc}';" />
+                </div>
+                <div class="title" onclick="openDetail(${p.id})">${p.name}</div>
+                <div class="specs">${p.specs}</div>
+                <div class="price">${formatPrice(p.price)}</div>
+                <div class="installment-hint">12 oyga: ~${formatPrice(monthly12)}/oy</div>
+              </div>
+              <div class="card-btns">
+                <button class="add-btn" onclick="addToCart(${p.id}, '${p.colors[0]}')">+ Savatcha</button>
+                <button class="info-btn" onclick="openDetail(${p.id})">i</button>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+
+      if (shownList.length < fullList.length) {
+        const remaining = fullList.length - shownList.length;
+        loadWrap.innerHTML = `
+          <button class="load-more-btn" onclick="loadMore(false)">Yana ${Math.min(48, remaining)} ta ko‘rsatish (${remaining} ta qoldi)</button>
+          <button class="load-all-btn" onclick="loadMore(true)">Barchasini ko‘rsatish (${fullList.length})</button>
+        `;
+      } else {
+        loadWrap.innerHTML = "";
+      }
+    }
+
+    function openDetail(id) {
+      const p = products.find((item) => item.id === id);
+      if (!p) return;
+
+      const fbSrc = getFallbackPhoto(p);
+      const modal = document.getElementById("detail-content");
+      modal.innerHTML = `
+        <div class="modal-head">
+          <h2>${p.name}</h2>
+          <button class="close-btn" onclick="closeModal('detail-modal')">✕</button>
+        </div>
+        <div class="img-box" style="height: 175px; margin-bottom: 12px;">
+          <img src="${p.imgUrl}" alt="${p.name}" onerror="this.onerror=null;this.src='${fbSrc}';" />
+        </div>
+        <p style="font-size: 0.92rem; color: #334155; line-height: 1.5; margin-bottom: 10px;">${p.desc}</p>
+        <p style="font-size: 0.85rem; color: #526075; margin-bottom: 12px;"><strong>Xususiyatlar:</strong> ${p.specs}</p>
+        <div class="form-group">
+          <label for="detail-color">Rangni tanlang</label>
+          <select id="detail-color">
+            ${p.colors.map((c) => `<option value="${c}">${c}</option>`).join("")}
+          </select>
+        </div>
+        <div style="font-size: 1.15rem; font-weight: 800; margin-bottom: 14px;">${formatPrice(p.price)}</div>
+        <button class="checkout-btn" onclick="addFromDetail(${p.id})">Savatchaga qo‘shish</button>
+      `;
+      document.getElementById("detail-modal").classList.add("open");
+    }
+
+    function addFromDetail(id) {
+      const color = document.getElementById("detail-color").value;
+      addToCart(id, color);
+      closeModal("detail-modal");
+    }
+
+    function addToCart(id, color = "Standart") {
+      const item = cart.find((c) => c.id === id && c.color === color);
+      if (item) {
+        item.qty += 1;
+      } else {
+        const p = products.find((prod) => prod.id === id);
+        if (!p) return;
+        cart.push({ ...p, color, qty: 1 });
+      }
+      saveState();
+      showToast(`${color} savatchaga qo‘shildi`);
+    }
+
+    function changeQty(index, delta) {
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) cart.splice(index, 1);
+      saveState();
+      renderCart();
+    }
+
+    function calculateTotals() {
+      const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const plan = document.getElementById("payment-plan").value;
+
+      let finalTotal = subtotal;
+      let months = 0;
+      let monthly = 0;
+
+      if (plan === "3") { finalTotal = subtotal * 1.1; months = 3; monthly = finalTotal / 3; }
+      else if (plan === "6") { finalTotal = subtotal * 1.18; months = 6; monthly = finalTotal / 6; }
+      else if (plan === "12") { finalTotal = subtotal * 1.3; months = 12; monthly = finalTotal / 12; }
+
+      return { subtotal, finalTotal, months, monthly };
+    }
+
+    function renderCart() {
+      const container = document.getElementById("cart-items");
+      if (cart.length === 0) {
+        container.innerHTML = `<p style="color:#526075; padding: 12px 0;">Savatcha hozircha bo‘sh.</p>`;
+      } else {
+        container.innerHTML = cart
+          .map(
+            (item, idx) => `
+            <div class="cart-item">
+              <div>
+                <div style="font-weight:700; font-size:0.92rem;">${item.name} <span style="font-weight:500; color:#526075;">(${item.color})</span></div>
+                <div style="font-size:0.8rem; color:#526075;">${formatPrice(item.price)}</div>
+              </div>
+              <div class="qty-controls">
+                <button class="qty-btn" onclick="changeQty(${idx}, -1)">-</button>
+                <span>${item.qty}</span>
+                <button class="qty-btn" onclick="changeQty(${idx}, 1)">+</button>
+              </div>
+            </div>
+          `
+          )
+          .join("");
+      }
+
+      const { subtotal, finalTotal, months, monthly } = calculateTotals();
+      document.getElementById("subtotal-price").textContent = formatPrice(subtotal);
+      document.getElementById("final-price").textContent = formatPrice(finalTotal);
+
+      const monthlyRow = document.getElementById("monthly-row");
+      if (months > 0 && subtotal > 0) {
+        monthlyRow.style.display = "flex";
+        document.getElementById("monthly-price").textContent = `${formatPrice(monthly)} (${months} oy)`;
+      } else {
+        monthlyRow.style.display = "none";
+      }
+    }
+
+    function openCart() {
+      renderCart();
+      document.getElementById("cart-modal").classList.add("open");
+    }
+
+    function openHistory() {
+      const list = document.getElementById("history-list");
+      if (orders.length === 0) {
+        list.innerHTML = `<p style="color:#526075; padding:12px 0;">Hali buyurtmalar yo‘q.</p>`;
+      } else {
+        list.innerHTML = orders
+          .slice()
+          .reverse()
+          .map(
+            (o) => `
+            <div class="history-item">
+              <div style="font-weight:700;">${o.date} • ${o.name} (${o.phone})</div>
+              <div style="color:#475569; margin:4px 0;">${o.itemsText}</div>
+              <div><strong>Jami:</strong> ${formatPrice(o.total)} • ${o.planLabel}</div>
+            </div>
+          `
+          )
+          .join("");
+      }
+      document.getElementById("history-modal").classList.add("open");
+    }
+
+    function submitOrder(e, sendToTelegram) {
+      e.preventDefault();
+      if (cart.length === 0) {
+        showToast("Avval savatchaga mahsulot qo‘shing!");
+        return;
+      }
+
+      const name = document.getElementById("customer-name").value.trim();
+      const phone = document.getElementById("customer-phone").value.trim();
+      const delivery = document.getElementById("delivery-type").value;
+      const planSelect = document.getElementById("payment-plan");
+      const planLabel = planSelect.options[planSelect.selectedIndex].text;
+      const { finalTotal, months, monthly } = calculateTotals();
+
+      if (!name || !phone) {
+        showToast("Ism va telefon raqamni kiriting!");
+        return;
+      }
+
+      const itemsText = cart.map((i) => `${i.name} [${i.color}] x${i.qty}`).join(", ");
+      orders.push({
+        date: new Date().toLocaleString("uz-UZ"),
+        name,
+        phone,
+        delivery,
+        planLabel,
+        itemsText,
+        total: finalTotal
+      });
+
+      cart = [];
+      saveState();
+      renderCart();
+      document.getElementById("order-form").reset();
+      closeModal("cart-modal");
+      showToast("Buyurtma muvaffaqiyatli saqlandi!");
+
+      if (sendToTelegram) {
+        const msgLines = [
+          "🛒 YANGI BUYURTMA (PhoneHub 500+)",
+          `👤 Mijoz: ${name}`,
+          `📞 Tel: ${phone}`,
+          `📦 Olish usuli: ${delivery}`,
+          `💳 To‘lov: ${planLabel}`,
+          `📱💻 Mahsulotlar: ${itemsText}`,
+          `💰 Jami: ${formatPrice(finalTotal)}`
+        ];
+        if (months > 0) msgLines.push(`📅 Oylik to‘lov: ${formatPrice(monthly)} (${months} oy)`);
+        const encoded = encodeURIComponent(msgLines.join("\n"));
+        window.open(`https://t.me/${TELEGRAM_USERNAME}?text=${encoded}`, "_blank");
+      }
+    }
+
+    function openAdmin() {
+      const pin = prompt("Admin parolini kiriting (standart: 1234):");
+      if (pin !== ADMIN_PIN) {
+        if (pin !== null) showToast("Parol noto‘g‘ri!");
+        return;
+      }
+      document.getElementById("usd-rate-input").value = usdRate;
+      renderAdminProducts();
+      document.getElementById("admin-modal").classList.add("open");
+    }
+
+    function updateUsdRate() {
+      const val = Number(document.getElementById("usd-rate-input").value);
+      if (val > 1000) {
+        usdRate = val;
+        saveState();
+        renderProducts();
+        showToast(`Kurs yangilandi: 1$ = ${usdRate} so‘m`);
+      }
+    }
+
+    function addNewProduct(e) {
+      e.preventDefault();
+      const type = document.getElementById("new-type").value;
+      const brand = document.getElementById("new-brand").value;
+      const name = document.getElementById("new-name").value.trim();
+      const specs = document.getElementById("new-specs").value.trim();
+      const customImg = document.getElementById("new-img").value.trim();
+      const colorsRaw = document.getElementById("new-colors").value.split(",").map(c => c.trim()).filter(Boolean);
+      const price = Number(document.getElementById("new-price").value);
+
+      if (!name || price <= 0) return;
+
+      const newId = products.length ? Math.max(...products.map(p => p.id)) + 1 : 1;
+      const defaultImg = REAL_PHOTOS[type][newId % REAL_PHOTOS[type].length];
+
+      products.unshift({
+        id: newId,
+        type,
+        brand,
+        name,
+        specs,
+        imgUrl: customImg || defaultImg,
+        desc: `Yangi qo‘shilgan rasmiy ${type === "laptop" ? "noutbuk" : "smartfon"}.`,
+        colors: colorsRaw.length ? colorsRaw : ["Black"],
+        price,
+        stock: "Sotuvda bor"
+      });
+
+      saveState();
+      renderProducts();
+      renderAdminProducts();
+      e.target.reset();
+      showToast("Yangi mahsulot qo‘shildi!");
+    }
+
+    function editProductPrice(id) {
+      const p = products.find(item => item.id === id);
+      if (!p) return;
+      const newPrice = prompt(`${p.name} uchun yangi narxni kiriting (so‘mda):`, p.price);
+      if (newPrice && Number(newPrice) > 0) {
+        p.price = Number(newPrice);
+        saveState();
+        renderProducts();
+        renderAdminProducts();
+        showToast("Narx yangilandi");
+      }
+    }
+
+    function deleteProduct(id) {
+      products = products.filter(item => item.id !== id);
+      saveState();
+      renderProducts();
+      renderAdminProducts();
+      showToast("Mahsulot o‘chirildi");
+    }
+
+    function renderAdminProducts() {
+      document.getElementById("admin-total-models").textContent = products.length;
+      const list = document.getElementById("admin-product-list");
+      list.innerHTML = products
+        .slice(0, 60)
+        .map(
+          (p) => `
+          <div class="admin-item">
+            <div>
+              <strong>${p.name}</strong> <span style="font-size:0.74rem; color:#2563eb;">(${p.brand})</span>
+              <div style="color:#526075; font-size:0.78rem;">${p.price.toLocaleString("ru-RU")} so‘m</div>
+            </div>
+            <div style="display:flex; gap:6px;">
+              <button class="qty-btn" style="width:auto; padding:0 8px; font-size:0.76rem;" onclick="editProductPrice(${p.id})">Narx</button>
+              <button class="danger-btn" onclick="deleteProduct(${p.id})">O‘chirish</button>
+            </div>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    function closeModalOnBackdrop(e, id) {
+      if (e.target.id === id) closeModal(id);
+    }
+
+    let audioCtx = null;
+    let beatTimer = null;
+    let beatStep = 0;
+
+    function toggleSynthBeat() {
+      const btn = document.getElementById("music-btn");
+      if (beatTimer) {
+        clearInterval(beatTimer);
+        beatTimer = null;
+        btn.classList.remove("active");
+        showToast("Fon beat to‘xtatildi");
+        return;
+      }
+
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === "suspended") audioCtx.resume();
+
+      const chords = [
+        [174.61, 207.65, 261.63, 311.13],
+        [138.59, 174.61, 207.65, 261.63],
+        [207.65, 261.63, 311.13, 392.00],
+        [155.56, 196.00, 233.08, 261.63]
+      ];
+      const pluckNotes = [523.25, 0, 622.25, 0, 698.46, 0, 622.25, 523.25, 466.16, 0, 523.25, 0, 415.30, 0, 349.23, 0];
+      const stepMs = (60 / 110 / 4) * 1000;
+
+      beatTimer = setInterval(() => {
+        const now = audioCtx.currentTime;
+        const s = beatStep % 16;
+        const bar = Math.floor(beatStep / 16);
+
+        if (s === 0) {
+          const chord = chords[Math.floor(bar / 2) % chords.length];
+          chord.forEach((freq) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(freq, now);
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.linearRampToValueAtTime(0.035, now + 0.25);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 2.1);
+            osc.connect(gain).connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + 2.15);
+          });
+        }
+
+        if (s === 0 || s === 6 || s === 10) {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.frequency.setValueAtTime(125, now);
+          osc.frequency.exponentialRampToValueAtTime(42, now + 0.14);
+          gain.gain.setValueAtTime(0.24, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+          osc.connect(gain).connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.19);
+        }
+
+        if (s === 4 || s === 12) {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(210, now);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+          osc.connect(gain).connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.13);
+        }
+
+        const pFreq = pluckNotes[s];
+        if (pFreq > 0) {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(pFreq, now);
+          gain.gain.setValueAtTime(0.06, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+          osc.connect(gain).connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.25);
+        }
+
+        beatStep++;
+      }, stepMs);
+
+      btn.classList.add("active");
+      showToast("Do‘kon beati yoqildi (110 BPM)");
+    }
+
+    updateBadges();
+    renderProducts();
+  </script>
+</body>
+</html>
